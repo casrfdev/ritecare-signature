@@ -137,18 +137,18 @@
         const c = centers[idx];
         const addressBuildingLine = c.addressBuilding ? `${c.addressBuilding}<br>` : '';
 
-        const phoneLine1 = `<span style="color: #6e6e6e;">${phoneLabel1}:</span> <a href="tel:${phone1}" style="color: #6e6e6e; text-decoration: none;">${phone1}</a><br>`;
-        const phoneLine2 = phone2 ? `<span style="color: #6e6e6e;">${phoneLabel2}:</span> <a href="tel:${phone2}" style="color: #6e6e6e; text-decoration: none;">${phone2}</a><br>` : '';
-        const phoneLine3 = phone3 ? `<span style="color: #6e6e6e;">${phoneLabel3}:</span> <a href="tel:${phone3}" style="color: #6e6e6e; text-decoration: none;">${phone3}</a><br>` : '';
+        const phoneLine1 = `<span style="color: #696058;">${phoneLabel1}:</span> <a href="tel:${phone1}" style="color: #696058; text-decoration: none;">${phone1}</a><br>`;
+        const phoneLine2 = phone2 ? `<span style="color: #696058;">${phoneLabel2}:</span> <a href="tel:${phone2}" style="color: #696058; text-decoration: none;">${phone2}</a><br>` : '';
+        const phoneLine3 = phone3 ? `<span style="color: #696058;">${phoneLabel3}:</span> <a href="tel:${phone3}" style="color: #696058; text-decoration: none;">${phone3}</a><br>` : '';
 
         const signature = `
-<table cellpadding="0" cellspacing="0" style="font-family: 'Readex Pro', Arial, Helvetica, sans-serif; font-size: 12px; color: #6e6e6e; line-height: 1.0;">
+<table cellpadding="0" cellspacing="0" style="font-family: 'Readex Pro', Arial, Helvetica, sans-serif; font-size: 12px; color: #696058; line-height: 1.0;">
   <tr>
     <td style="vertical-align: top;">
-      <p style="margin: 0; font-size: 15px; font-weight: bold; color: #e43926;">${name}</p>
-      <p style="margin: 0; font-weight: bold; color: #6e6e6e;">${title}</p>
-      <p style="margin: 0; font-weight: bold; color: #6e6e6e;">${c.name}</p>
-      <p style="margin: 9px 0 0px 0; color: #6e6e6e;">
+      <p style="margin: 0; font-size: 15px; font-weight: bold; color: #696058;">${name}</p>
+      <p style="margin: 0; font-weight: bold; color: #696058;">${title}</p>
+      <p style="margin: 0; font-weight: bold; color: #696058;">${c.name}</p>
+      <p style="margin: 9px 0 0px 0; color: #696058;">
         ${addressBuildingLine}
         ${c.address1}<br>
         ${c.address2}
@@ -157,8 +157,8 @@
         ${phoneLine1}
         ${phoneLine2}
         ${phoneLine3}
-        <a href="mailto:${email}" style="color: #6e6e6e; text-decoration: none;">${email}</a><br>
-        <a href="https://casrf.org/${c.slug}" style="color: #6e6e6e; text-decoration: none;">casrf.org/${c.slug}</a>
+        <a href="mailto:${email}" style="color: #696058; text-decoration: none;">${email}</a><br>
+        <a href="https://casrf.org/${c.slug}" style="color: #696058; text-decoration: none;">casrf.org/${c.slug}</a>
       </p>
       <p style="margin-top: 16px;">
         <img src="https://raw.githubusercontent.com/casrfdev/ritecare-signature/refs/heads/main/RiteCare_Logo_Transparent_Clean.png" alt="RiteCare Logo" style="width: 120px; max-width: 120px; height: auto;">

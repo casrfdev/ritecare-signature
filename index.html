@@ -65,7 +65,7 @@
         <option>Fax</option>
         <option>Direct</option>
       </select><br>
-      <input id="phone1" type="tel">
+      <input id="phone1" type="tel" placeholder="(555) 555-5555">
     </label>
 
     <label class="form-field">Phone Number 2 (optional):
@@ -74,17 +74,9 @@
         <option>Fax</option>
         <option>Direct</option>
       </select><br>
-      <input id="phone2" type="tel">
+      <input id="phone2" type="tel" placeholder="(555) 555-5555">
     </label>
 
-    <label class="form-field">Phone Number 3 (optional):
-      <select id="phoneLabel3">
-        <option>Mobile</option>
-        <option>Fax</option>
-        <option>Direct</option>
-      </select><br>
-      <input id="phone3" type="tel">
-    </label>
 
     <h3 style="margin:2em 0 0;">Desktop and web signature</h3>
     <p style="margin:4px 0 0;max-width:600px;">For Outlook on a computer or in a browser.</p>
@@ -121,7 +113,7 @@
         { name: "RiteCare Childhood Language Center of Ventura", address1: "5021 Verdugo Way #105", address2: "Camarillo, CA 93012", slug: "ventura" }
       ];
 
-      ['center','fullname','title','email','phone1','phoneLabel1','phone2','phoneLabel2','phone3','phoneLabel3'].forEach(id => {
+      ['center','fullname','title','email','phone1','phoneLabel1','phone2','phoneLabel2'].forEach(id => {
         document.getElementById(id).addEventListener('input', generateSignature);
       });
 
@@ -140,6 +132,13 @@
         return digits.length === 10
           ? `(${digits.slice(0,3)}) ${digits.slice(3,6)}-${digits.slice(6)}`
           : number;
+      }
+
+      // A phone number must have ten digits. It is always shown as (555) 555-5555.
+      function isPhone(number) {
+        let digits = number.replace(/\D/g, '');
+        if (digits.length === 11 && digits[0] === '1') digits = digits.slice(1);
+        return digits.length === 10;
       }
 
       function telHref(number) {
@@ -236,7 +235,7 @@ ${rows}
         const address = s.addressParts.filter(Boolean).map(esc).join(', ');
         const email = esc(s.email);
         const lines = [
-          [esc(s.name), 20, 'line-height:26px;font-weight:700;color:#427690;padding:0 0 2px 0;', 700],
+          [esc(s.name), 18, 'line-height:24px;font-weight:700;color:#427690;padding:0 0 2px 0;', 700],
           [esc(s.title), 13, 'line-height:20px;font-weight:700;', 700],
           [esc(s.org), 12, 'line-height:18px;padding:0 0 8px 0;', 400],
           [address, 12, 'line-height:19px;', 400],
@@ -274,11 +273,14 @@ ${rows}
         const phoneLabel1 = document.getElementById('phoneLabel1').value;
         const phone2 = document.getElementById('phone2').value.trim();
         const phoneLabel2 = document.getElementById('phoneLabel2').value;
-        const phone3 = document.getElementById('phone3').value.trim();
-        const phoneLabel3 = document.getElementById('phoneLabel3').value;
 
         if (idx === '' || !name || !title || !email || !phone1) {
           document.getElementById('signatureOutput').innerHTML = 'Please complete all required fields.';
+          return;
+        }
+
+        if (![phone1, phone2].every(p => !p || isPhone(p))) {
+          document.getElementById('signatureOutput').innerHTML = 'Enter phone numbers as (555) 555-5555.';
           return;
         }
 
@@ -292,8 +294,7 @@ ${rows}
           addressParts: [c.addressBuilding, c.address1, c.address2],
           phones: [
             { label: phoneLabel1, number: phone1 },
-            { label: phoneLabel2, number: phone2 },
-            { label: phoneLabel3, number: phone3 }
+            { label: phoneLabel2, number: phone2 }
           ],
           webHref: `https://casrf.org/${c.slug}`,
           webText: `casrf.org/${c.slug}`
